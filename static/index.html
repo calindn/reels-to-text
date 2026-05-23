@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reels to Text</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <div class="header-row">
+          <div>
+            <p class="eyebrow">Local transcription</p>
+            <h1>Reels to Text</h1>
+          </div>
+          <button class="icon-button" id="refreshButton" title="Refresh transcripts" aria-label="Refresh transcripts">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <form id="reelForm" class="url-form">
+          <label for="url">Reel URL</label>
+          <div class="input-row">
+            <input id="url" name="url" type="url" placeholder="https://www.instagram.com/reel/..." required />
+            <button type="submit">Transcribe</button>
+          </div>
+        </form>
+
+        <div class="status" id="status" role="status" aria-live="polite">
+          Paste a reel URL to save a transcript on this computer.
+        </div>
+
+        <section class="preview-section" aria-label="Transcript preview">
+          <div class="section-heading">
+            <h2>Preview</h2>
+            <a id="downloadLink" class="download-link hidden" href="#">Download text</a>
+          </div>
+          <pre id="preview">No transcript yet.</pre>
+        </section>
+      </section>
+
+      <aside class="history" aria-label="Saved transcripts">
+        <div class="section-heading">
+          <h2>Saved Files</h2>
+        </div>
+        <ul id="transcriptList" class="file-list"></ul>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
